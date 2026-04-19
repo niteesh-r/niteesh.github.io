@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — The Reading Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <nav>
+    <a href="index.html" class="nav-logo">The <span>Reading</span> Vault</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+        <div class="nav-search-wrap" style="position:relative; display:flex; align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; color:var(--muted); pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="globalSearch" class="nav-search-input" placeholder="Search books..." aria-label="Search books" style="padding-left:34px;" />
+    </div>
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+    <a href="wishlist.html" class="nav-wish" title="Wishlist" aria-label="Wishlist">♡</a>
+    <a href="cart.html" class="nav-cart-link" style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Cart <span class="cart-count"></span></a>
+    <a href="profile.html" class="nav-profile-link">Profile</a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </nav>
+  <div class="page-header">
+    <span>We'd love to hear from you</span>
+    <h1>Get in Touch</h1>
+  </div>
+  <div class="contact-body">
+    <div class="contact-details">
+      <div class="detail-block">
+        <span class="detail-label">About</span>
+        <h2 class="detail-title">Let's talk books</h2>
+        <p class="detail-text">Have a question about an order, a book recommendation, or just want to say hello? We're always happy to hear from fellow readers. We'll get back to you within 1–2 business days.</p>
+      </div>
+      <div class="detail-block">
+        <span class="detail-label">Email us</span>
+        <a href="/cdn-cgi/l/email-protection#f69e939a9a99b6829e93849397929f98918097839a82d895999b" class="detail-email"><span class="__cf_email__" data-cfemail="0b636e6767644b7f636e796e6a6f62656c7d6a7e677f25686466">[email&#160;protected]</span></a>
+      </div>
+      <div class="detail-block">
+        <span class="detail-label">Follow us</span>
+        <div class="social-links">
+          <a href="https://twitter.com/thereadingvault" target="_blank" class="social-link">
+            <div class="social-icon">X</div><span>@thereadingvault</span>
+          </a>
+          <a href="https://instagram.com/thereadingvault" target="_blank" class="social-link">
+            <div class="social-icon">IG</div><span>@thereadingvault</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h2 class="form-heading">Send us a message</h2>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label for="firstName">First name</label><input type="text" id="firstName" placeholder="Jane" /></div>
+          <div class="form-group"><label for="lastName">Last name</label><input type="text" id="lastName" placeholder="Austen" /></div>
+        </div>
+        <div class="form-group"><label for="email">Email address</label><input type="email" id="email" placeholder="jane@example.com" /></div>
+        <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" placeholder="Order enquiry, book recommendation..." /></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" placeholder="Write your message here..."></textarea></div>
+        <button class="submit-btn" onclick="submitForm()">Send Message</button>
+        <div class="success-msg" id="successMsg">Thank you for your message! We'll be in touch within 1–2 business days.</div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">The <span>Reading</span> Vault</div>
+    <p class="footer-copy">&copy; 2026 The Reading Vault. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function submitForm() {
+      const first = document.getElementById('firstName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!first || !email || !message) { alert('Please fill in your name, email and message.'); return; }
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('firstName').value = '';
+      document.getElementById('lastName').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('subject').value = '';
+      document.getElementById('message').value = '';
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'none';
+      }, 5000);
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist — The Reading Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">The <span>Reading</span> Vault</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+        <div class="nav-search-wrap" style="position:relative; display:flex; align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; color:var(--muted); pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="globalSearch" class="nav-search-input" placeholder="Search books..." aria-label="Search books" style="padding-left:34px;" />
+    </div>
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+    <a href="wishlist.html" class="nav-wish" title="Wishlist" aria-label="Wishlist">♡</a>
+    <a href="cart.html" class="nav-cart-link" style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Cart <span class="cart-count"></span></a>
+    <a href="profile.html" class="nav-profile-link">Profile</a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </nav>
+  <div class="page-header"><span>Books you love</span><h1>Your Wishlist</h1></div>
+  <section class="shop-grid-section">
+    <div class="books-grid" id="wishGrid"></div>
+  </section>
+  <footer>
+    <div class="footer-logo">The <span>Reading</span> Vault</div>
+    <p class="footer-copy">&copy; 2026 The Reading Vault. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="shop.html">Shop</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+  <script>
+    function renderWishlist() {
+      const wl = getWishlist();
+      const grid = document.getElementById('wishGrid');
+      if (wl.length === 0) {
+        grid.innerHTML = '<p class="cart-empty" style="padding:40px 0">Your wishlist is empty. <a href="shop.html">Browse books</a></p>';
+        return;
+      }
+      grid.innerHTML = wl.map(item => `
+        <div class="book-card">
+          <div class="book-cover loading" onclick="window.location.href='book.html?isbn=${item.isbn}'">
+            <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/${item.isbn}-L.jpg" alt="${item.title}"/>
+            <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('${item.title}','${item.author}',${item.price},'${item.isbn}')">Add to Cart</button></div>
+          </div>
+          <h3 class="book-title">${item.title}</h3>
+        <div class="book-rating">★★★★☆</div>
+          <div class="book-meta">
+            <p class="book-author">${item.author}</p>
+            <p class="book-price">$${item.price.toFixed(2)}</p>
+          </div>
+          <button class="wish-btn wished" data-isbn="${item.isbn}" onclick="toggleWishlist('${item.isbn}','${item.title}','${item.author}',${item.price});renderWishlist()">♥</button>
+        </div>`).join('');
+    }
+    document.addEventListener('DOMContentLoaded', renderWishlist);
+  </script>
+  <script src="app.js"></script>
+</body></html>

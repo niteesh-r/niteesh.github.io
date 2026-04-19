@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Book Detail — The Reading Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">The <span>Reading</span> Vault</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+        <div class="nav-search-wrap" style="position:relative; display:flex; align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; color:var(--muted); pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="globalSearch" class="nav-search-input" placeholder="Search books..." aria-label="Search books" style="padding-left:34px;" />
+    </div>
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+    <a href="wishlist.html" class="nav-wish" title="Wishlist" aria-label="Wishlist">♡</a>
+    <a href="cart.html" class="nav-cart-link" style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Cart <span class="cart-count"></span></a>
+    <a href="profile.html" class="nav-profile-link">Profile</a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </nav>
+  <div class="book-detail-page" id="bookDetail">
+    <div class="book-detail-cover"><img loading="lazy" id="detailCover" src="" alt=""/></div>
+    <div class="book-detail-info">
+      <p class="book-genre" id="detailGenre"></p>
+      <h1 class="book-detail-title" id="detailTitle"></h1>
+      <p class="book-detail-author" id="detailAuthor"></p>
+      <p class="book-detail-desc" id="detailDesc"></p>
+      <div class="book-detail-prices">
+        <div class="price-box">
+          <span class="price-label">Physical</span>
+          <span class="price-val" id="detailPrice"></span>
+          <button class="btn-primary" id="addCartBtn">Add to Cart</button>
+        </div>
+        <div class="price-box">
+          <span class="price-label">Ebook PDF</span>
+          <span class="price-val" id="detailEprice"></span>
+          <button class="btn-outline" id="addEbookBtn">Get Ebook</button>
+        </div>
+      </div>
+      <button class="wish-btn-detail" id="wishBtn">♡ Add to Wishlist</button>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-logo">The <span>Reading</span> Vault</div>
+    <p class="footer-copy">&copy; 2026 The Reading Vault. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="shop.html">Shop</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+  <script>
+    const BOOKS = [
+  {title:'The Midnight Library',author:'Matt Haig',genre:'fiction',isbn:'9780525559474',price:14.99,eprice:7.99,desc:'A librarian gets a second chance at life through a magical library between life and death, where every book offers a different path she could have taken.'},
+  {title:'Atomic Habits',author:'James Clear',genre:'self-help',isbn:'9780735211292',price:16.99,eprice:8.99,desc:'A proven framework for building good habits and breaking bad ones through tiny changes that deliver remarkable results.'},
+  {title:'The Great Gatsby',author:'F. Scott Fitzgerald',genre:'classic',isbn:'9780743273565',price:11.99,eprice:5.99,desc:'A portrait of the Jazz Age in all of its decadence and excess, following the mysterious millionaire Jay Gatsby and his obsession with Daisy Buchanan.'},
+  {title:'The Silent Patient',author:'Alex Michaelides',genre:'mystery',isbn:'9781250301697',price:13.99,eprice:6.99,desc:'A famous painter shoots her husband five times and then never speaks another word — a criminal psychotherapist is obsessed with uncovering her motive.'},
+  {title:'Sapiens',author:'Yuval Noah Harari',genre:'non-fiction',isbn:'9780062316097',price:17.99,eprice:9.99,desc:'A brief history of humankind, exploring how Homo sapiens came to dominate the planet through cognitive, agricultural, and scientific revolutions.'},
+  {title:'A Brief History of Time',author:'Stephen Hawking',genre:'science',isbn:'9780553380163',price:12.99,eprice:6.49,desc:'Stephen Hawking explores the big questions of cosmology — the nature of time, black holes, and the origin and fate of the universe.'},
+  {title:'Pride and Prejudice',author:'Jane Austen',genre:'romance',isbn:'9780141439518',price:9.99,eprice:4.99,desc:'A witty and romantic novel following Elizabeth Bennet as she navigates issues of marriage, morality, and misunderstanding in Georgian England.'},
+  {title:'The Alchemist',author:'Paulo Coelho',genre:'fiction',isbn:'9780062315007',price:12.99,eprice:5.99,desc:'A young shepherd travels from Spain to Egypt in search of treasure and discovers the meaning of life and the importance of following one\'s dreams.'},
+  {title:'The Hobbit',author:'J.R.R. Tolkien',genre:'fiction',isbn:'9780547928227',price:13.99,eprice:6.99,desc:'Bilbo Baggins is swept into an epic quest to reclaim the Lonely Mountain from the dragon Smaug alongside a company of dwarves.'},
+  {title:'Harry Potter and the Philosopher\'s Stone',author:'J.K. Rowling',genre:'fiction',isbn:'9780747532743',price:15.99,eprice:7.99,desc:'An orphan boy discovers he is a wizard and begins his education at Hogwarts School of Witchcraft and Wizardry.'},
+  {title:'The Da Vinci Code',author:'Dan Brown',genre:'mystery',isbn:'9780307474278',price:14.99,eprice:6.99,desc:'A murder inside the Louvre and clues in Da Vinci paintings lead to a discovery of a religious mystery protected by a secret society.'},
+  {title:'Gone Girl',author:'Gillian Flynn',genre:'mystery',isbn:'9780307588371',price:13.99,eprice:5.99,desc:'On their fifth wedding anniversary, Nick Dunne\'s wife Amy disappears, and he becomes the prime suspect in a case full of shocking twists.'},
+  {title:'Dune',author:'Frank Herbert',genre:'fiction',isbn:'9780441013593',price:16.99,eprice:8.99,desc:'Set in the distant future, a noble family becomes embroiled in a war for the most valuable substance in the universe on a desert planet.'},
+  {title:'Thinking Fast and Slow',author:'Daniel Kahneman',genre:'non-fiction',isbn:'9780374533557',price:17.99,eprice:9.99,desc:'Nobel laureate Daniel Kahneman explains the two systems that drive the way we think — fast, intuitive and slow, deliberate thinking.'},
+  {title:'The Power of Now',author:'Eckhart Tolle',genre:'self-help',isbn:'9781577314806',price:12.99,eprice:5.99,desc:'A guide to spiritual enlightenment that emphasises living in the present moment and transcending thoughts of past and future.'},
+  {title:'A Short History of Nearly Everything',author:'Bill Bryson',genre:'science',isbn:'9780767908184',price:15.99,eprice:7.99,desc:'Bill Bryson takes the reader on a journey through science, explaining everything from the Big Bang to the rise of civilisation.'},
+  {title:'The Hunger Games',author:'Suzanne Collins',genre:'fiction',isbn:'9780439023481',price:12.99,eprice:5.99,desc:'In a dystopian future, teenager Katniss Everdeen volunteers to take her sister\'s place in a televised death match between children.'},
+  {title:'Jane Eyre',author:'Charlotte Bronte',genre:'romance',isbn:'9780141441146',price:10.99,eprice:4.99,desc:'An orphan girl grows up to become a governess and falls in love with her brooding employer Mr Rochester, uncovering dark secrets.'},
+  {title:'The Lean Startup',author:'Eric Ries',genre:'non-fiction',isbn:'9780307887894',price:16.99,eprice:8.99,desc:'A methodology for developing businesses that shortens product development cycles through validated learning and rapid experimentation.'},
+  {title:'Cosmos',author:'Carl Sagan',genre:'science',isbn:'9780345331359',price:14.99,eprice:6.99,desc:'Carl Sagan takes readers on a journey through the universe, exploring the history of astronomy and humanity\'s place in the cosmos.'},
+  {title:'1984',author:'George Orwell',genre:'fiction',isbn:'9780451524935',price:11.99,eprice:5.99,desc:'In a totalitarian future society, Winston Smith secretly rebels against the oppressive Party and its omnipresent surveillance state known as Big Brother.'},
+  {title:'To Kill a Mockingbird',author:'Harper Lee',genre:'fiction',isbn:'9780061935466',price:12.99,eprice:5.99,desc:'A young girl in Alabama watches her father, a lawyer, defend a Black man wrongly accused of a crime — a powerful story of racial injustice and moral growth.'},
+  {title:'Brave New World',author:'Aldous Huxley',genre:'fiction',isbn:'9780060850524',price:11.99,eprice:5.49,desc:'In a dystopian future, citizens are genetically engineered and conditioned to be content — one man dares to question the cost of perfect happiness.'},
+  {title:'The Catcher in the Rye',author:'J.D. Salinger',genre:'fiction',isbn:'9780316769174',price:12.99,eprice:5.99,desc:'Teenage Holden Caulfield, expelled from prep school, wanders New York City wrestling with identity, belonging, and the phoniness of the adult world.'},
+  {title:'Of Mice and Men',author:'John Steinbeck',genre:'fiction',isbn:'9780140177398',price:10.99,eprice:4.99,desc:'Two displaced migrant ranch workers, George and Lennie, dream of owning their own land in Depression-era California — a timeless story of friendship and hope.'},
+  {title:'Lord of the Flies',author:'William Golding',genre:'fiction',isbn:'9780571191475',price:11.99,eprice:5.49,desc:'A group of British boys stranded on an uninhabited island attempt to govern themselves with disastrous results in this chilling allegory of human nature.'},
+  {title:'The Road',author:'Cormac McCarthy',genre:'fiction',isbn:'9780307387899',price:13.99,eprice:6.49,desc:'A father and son journey through a post-apocalyptic American landscape, struggling to survive and hold on to their humanity in a world stripped of everything.'},
+  {title:'Animal Farm',author:'George Orwell',genre:'fiction',isbn:'9780451526342',price:9.99,eprice:4.49,desc:'A political allegory in which farm animals overthrow their human farmer, only to find that their pig leaders become as corrupt as the humans they replaced.'},
+  {title:'Beloved',author:'Toni Morrison',genre:'fiction',isbn:'9781400033416',price:13.99,eprice:6.49,desc:'An escaped enslaved woman is haunted by the ghost of her dead daughter in post-Civil War Ohio — a devastating exploration of trauma, memory, and motherhood.'},
+  {title:'The Kite Runner',author:'Khaled Hosseini',genre:'fiction',isbn:'9781594631931',price:14.99,eprice:6.99,desc:'A story of friendship, betrayal, and redemption spanning from 1970s Afghanistan to post-9/11 America, following Amir and his servant\'s son Hassan.'},
+  {title:'The Handmaid\'s Tale',author:'Margaret Atwood',genre:'fiction',isbn:'9780385490818',price:13.99,eprice:6.99,desc:'In a totalitarian theocracy that has overthrown the US government, fertile women are forced into reproductive servitude in this haunting speculative classic.'},
+  {title:'Life of Pi',author:'Yann Martel',genre:'fiction',isbn:'9780156027328',price:13.99,eprice:6.49,desc:'After a shipwreck, a young Indian boy survives 227 days at sea on a lifeboat with a Bengal tiger in this philosophical adventure about faith and storytelling.'},
+  {title:'The Book Thief',author:'Markus Zusak',genre:'fiction',isbn:'9780375842207',price:13.99,eprice:6.49,desc:'Narrated by Death, a young girl in Nazi Germany finds solace in stealing books and sharing them with those around her during the horrors of World War II.'},
+  {title:'A Thousand Splendid Suns',author:'Khaled Hosseini',genre:'fiction',isbn:'9781594489501',price:14.99,eprice:6.99,desc:'Two Afghan women from different generations are bound by fate and friendship as they endure war, oppression, and personal tragedy over three decades.'},
+  {title:'The Color Purple',author:'Alice Walker',genre:'fiction',isbn:'9780156028356',price:12.99,eprice:5.99,desc:'A young Black woman in the American South writes letters to God and to her sister over several decades, chronicling her experiences of abuse and eventual liberation.'},
+  {title:'Normal People',author:'Sally Rooney',genre:'fiction',isbn:'9780571334650',price:13.99,eprice:6.49,desc:'A deeply observed story of the complex relationship between two Irish teenagers from school through university — exploring power, intimacy, and connection.'},
+  {title:'Where the Crawdads Sing',author:'Delia Owens',genre:'fiction',isbn:'9780735224292',price:14.99,eprice:7.49,desc:'A young girl abandoned in the marshes of North Carolina grows up alone and is later implicated in the death of a local man in this mystery-laced literary novel.'},
+  {title:'The Fault in Our Stars',author:'John Green',genre:'fiction',isbn:'9780525478812',price:12.99,eprice:5.99,desc:'Two teenagers with cancer meet in a support group and fall in love, embarking on a journey that is both heart-wrenching and full of dark humour.'},
+  {title:'Cloud Atlas',author:'David Mitchell',genre:'fiction',isbn:'9780375507250',price:15.99,eprice:7.99,desc:'Six nested narratives spanning centuries and continents explore how individual lives impact each other across time in this ambitious, genre-defying novel.'},
+  {title:'Never Let Me Go',author:'Kazuo Ishiguro',genre:'fiction',isbn:'9781400078776',price:13.99,eprice:6.49,desc:'Three friends grow up in an idyllic English boarding school unaware of the sinister purpose for which they have been created in this quiet, devastating novel.'},
+  {title:'And Then There Were None',author:'Agatha Christie',genre:'mystery',isbn:'9780062073488',price:11.99,eprice:5.49,desc:'Ten strangers are lured to an isolated island and killed one by one — the world\'s best-selling mystery novel and Agatha Christie\'s masterwork.'},
+  {title:'The Girl with the Dragon Tattoo',author:'Stieg Larsson',genre:'mystery',isbn:'9780307454546',price:14.99,eprice:6.99,desc:'A disgraced journalist and a brilliant hacker investigate a decades-old disappearance within a wealthy Swedish family with dark secrets.'},
+  {title:'Big Little Lies',author:'Liane Moriarty',genre:'mystery',isbn:'9780399167065',price:14.99,eprice:6.99,desc:'Three women\'s lives unravel over a school fundraiser night that ends in murder, in this witty and sharp novel about marriage, secrets, and domestic violence.'},
+  {title:'In the Woods',author:'Tana French',genre:'mystery',isbn:'9780143113492',price:13.99,eprice:6.49,desc:'A Dublin detective investigating the murder of a girl at an archaeological site discovers a disturbing link to a childhood trauma he cannot remember.'},
+  {title:'The Woman in the Window',author:'A.J. Finn',genre:'mystery',isbn:'9780062678416',price:13.99,eprice:6.49,desc:'An agoraphobic woman believes she has witnessed a crime in a neighbour\'s home, but no one believes her — a psychological thriller homage to classic noir.'},
+  {title:'Rebecca',author:'Daphne du Maurier',genre:'mystery',isbn:'9780380730407',price:12.99,eprice:5.99,desc:'A young woman marries a wealthy widower and moves to his grand estate Manderley, where the haunting presence of his deceased first wife Rebecca dominates everything.'},
+  {title:'The No. 1 Ladies Detective Agency',author:'Alexander McCall Smith',genre:'mystery',isbn:'9781400034772',price:12.99,eprice:5.99,desc:'Precious Ramotswe sets up Botswana\'s first and only female-run detective agency, solving everyday mysteries with wisdom, compassion, and cups of bush tea.'},
+  {title:'Sharp Objects',author:'Gillian Flynn',genre:'mystery',isbn:'9780307341556',price:13.99,eprice:5.99,desc:'A journalist returns to her Missouri hometown to cover the murders of two young girls and is forced to confront her own deeply troubled past.'},
+  {title:'The Thursday Murder Club',author:'Richard Osman',genre:'mystery',isbn:'9781984880963',price:14.99,eprice:6.99,desc:'Four retirees in a peaceful English village meet weekly to solve cold cases — until a real murder lands on their doorstep and they get to work for real.'},
+  {title:'Verity',author:'Colleen Hoover',genre:'mystery',isbn:'9781538724736',price:14.99,eprice:6.99,desc:'A struggling author discovers a disturbing manuscript while staying in the home of a famous writer, revealing dark secrets that could destroy multiple lives.'},
+  {title:'Educated',author:'Tara Westover',genre:'non-fiction',isbn:'9780399590504',price:15.99,eprice:7.99,desc:'A memoir about growing up in a survivalist family in Idaho without formal education, and the transformative journey to earning a PhD from Cambridge University.'},
+  {title:'Becoming',author:'Michelle Obama',genre:'non-fiction',isbn:'9781524763138',price:17.99,eprice:9.99,desc:'The former First Lady\'s bestselling memoir chronicles her journey from the South Side of Chicago to the White House, exploring identity, purpose, and public life.'},
+  {title:'The Body',author:'Bill Bryson',genre:'non-fiction',isbn:'9780385539302',price:16.99,eprice:8.49,desc:'Bill Bryson takes readers on a grand tour of the human body, exploring the miracle of its inner workings with characteristic wit and wonder.'},
+  {title:'Outliers',author:'Malcolm Gladwell',genre:'non-fiction',isbn:'9780316017923',price:15.99,eprice:7.99,desc:'Malcolm Gladwell asks why some people achieve remarkable success while others don\'t, revealing the hidden advantages and cultural legacies that shape high achievers.'},
+  {title:'The Tipping Point',author:'Malcolm Gladwell',genre:'non-fiction',isbn:'9780316346627',price:14.99,eprice:6.99,desc:'How little things can make a big difference — Gladwell explores the moment when an idea, trend, or social behaviour crosses a threshold and spreads like wildfire.'},
+  {title:'When Breath Becomes Air',author:'Paul Kalanithi',genre:'non-fiction',isbn:'9780812988406',price:14.99,eprice:6.99,desc:'A neurosurgeon diagnosed with terminal cancer reflects on what makes a life worth living in this profound and beautifully written memoir.'},
+  {title:'The Immortal Life of Henrietta Lacks',author:'Rebecca Skloot',genre:'non-fiction',isbn:'9781400052189',price:15.99,eprice:7.49,desc:'The story of a Black woman whose cancer cells were taken without her knowledge and became one of the most important tools in modern medicine — raising ethical questions about race and science.'},
+  {title:'Freakonomics',author:'Steven D. Levitt',genre:'non-fiction',isbn:'9780060731335',price:14.99,eprice:6.99,desc:'An economist and a journalist explore the hidden side of everything, using data and lateral thinking to challenge conventional wisdom about crime, parenting, and more.'},
+  {title:'Born a Crime',author:'Trevor Noah',genre:'non-fiction',isbn:'9780399588174',price:15.99,eprice:7.99,desc:'The Daily Show host\'s memoir about growing up mixed-race during apartheid South Africa — a moving and often hilarious account of resilience and identity.'},
+  {title:'Shoe Dog',author:'Phil Knight',genre:'non-fiction',isbn:'9781501135927',price:16.99,eprice:8.49,desc:'Nike founder Phil Knight\'s candid and compelling memoir about the early days of building one of the world\'s most iconic brands from a borrowed $50.'},
+  {title:'The 7 Habits of Highly Effective People',author:'Stephen R. Covey',genre:'self-help',isbn:'9780743269513',price:16.99,eprice:8.49,desc:'A principle-centered approach to personal and professional effectiveness that has influenced millions through its focus on character and interdependence.'},
+  {title:'Man\'s Search for Meaning',author:'Viktor E. Frankl',genre:'self-help',isbn:'9780807014271',price:12.99,eprice:5.99,desc:'A Holocaust survivor and psychiatrist describes life in Nazi concentration camps and argues that meaning — not pleasure — is the primary human motivational force.'},
+  {title:'Daring Greatly',author:'Brene Brown',genre:'self-help',isbn:'9781592408412',price:15.99,eprice:7.49,desc:'Brene Brown argues that vulnerability is not weakness but the birthplace of creativity, belonging, and joy — drawing on her extensive research on shame and courage.'},
+  {title:'The Subtle Art of Not Giving a F*ck',author:'Mark Manson',genre:'self-help',isbn:'9780062457714',price:14.99,eprice:6.99,desc:'A counterintuitive guide to living a good life, arguing that improvement requires acknowledging our limitations and accepting that suffering is inevitable and meaningful.'},
+  {title:'You Are a Badass',author:'Jen Sincero',genre:'self-help',isbn:'9780762447695',price:14.99,eprice:6.99,desc:'A self-help guide that helps readers identify and change self-sabotaging beliefs and behaviours so they can live the life they love rather than the one they\'re settling for.'},
+  {title:'Think and Grow Rich',author:'Napoleon Hill',genre:'self-help',isbn:'9781585424337',price:12.99,eprice:5.49,desc:'Drawing on interviews with more than 500 successful people, Hill presents principles of success centred on personal belief and the power of the subconscious mind.'},
+  {title:'Mindset',author:'Carol S. Dweck',genre:'self-help',isbn:'9780345472328',price:14.99,eprice:6.99,desc:'Stanford psychologist Carol Dweck reveals how a simple belief about our abilities profoundly impacts every area of our lives, introducing the concept of growth mindset.'},
+  {title:'The Four Agreements',author:'Don Miguel Ruiz',genre:'self-help',isbn:'9781878424501',price:12.99,eprice:5.49,desc:'Drawing on Toltec wisdom, this book offers a practical guide to personal freedom through four deceptively simple agreements we can make with ourselves.'},
+  {title:'Essentialism',author:'Greg McKeown',genre:'self-help',isbn:'9780804137386',price:15.99,eprice:7.49,desc:'The disciplined pursuit of less — Essentialism argues that by doing only the things that matter most, we can make the highest possible contribution to things that truly count.'},
+  {title:'Deep Work',author:'Cal Newport',genre:'self-help',isbn:'9781455586691',price:15.99,eprice:7.49,desc:'A philosopher of work argues that the ability to focus without distraction is becoming increasingly rare and valuable, providing rules for thriving in the new economy.'},
+  {title:'The Origin of Species',author:'Charles Darwin',genre:'science',isbn:'9780140432053',price:11.99,eprice:5.49,desc:'Darwin\'s revolutionary 1859 work that introduced the scientific theory of evolution by natural selection — one of the most influential books ever written.'},
+  {title:'A Short History of Nearly Everything',author:'Bill Bryson',genre:'science',isbn:'9780767908184',price:15.99,eprice:7.99,desc:'Bill Bryson explains science in a way that is genuinely accessible and endlessly fascinating, covering everything from the Big Bang to the rise of civilisation.'},
+  {title:'The Gene',author:'Siddhartha Mukherjee',genre:'science',isbn:'9781476733500',price:16.99,eprice:8.49,desc:'A sweeping history of genetics — from Mendel\'s peas to the Human Genome Project — exploring how our understanding of genes has transformed medicine and society.'},
+  {title:'Astrophysics for People in a Hurry',author:'Neil deGrasse Tyson',genre:'science',isbn:'9780393609394',price:14.99,eprice:6.99,desc:'Neil deGrasse Tyson distils the most important scientific concepts in astrophysics for those who are curious about the cosmos but short on time.'},
+  {title:'The Selfish Gene',author:'Richard Dawkins',genre:'science',isbn:'9780199291151',price:13.99,eprice:6.49,desc:'Dawkins presents a gene-centred view of evolution, coining the term \'meme\' and arguing that successful genes promote their own survival regardless of the organism.'},
+  {title:'The Elegant Universe',author:'Brian Greene',genre:'science',isbn:'9780393338102',price:15.99,eprice:7.49,desc:'Physicist Brian Greene explores superstring theory and its promise of a unified theory of everything, making mind-bending physics accessible to general readers.'},
+  {title:'Silent Spring',author:'Rachel Carson',genre:'science',isbn:'9780618249060',price:13.99,eprice:6.49,desc:'The 1962 book that launched the modern environmental movement, documenting the devastating effects of pesticides on birds, wildlife, and the ecosystem.'},
+  {title:'The Emperor of All Maladies',author:'Siddhartha Mukherjee',genre:'science',isbn:'9781439170915',price:16.99,eprice:8.49,desc:'A biography of cancer from its first description to the latest treatments, charting the 4,000-year war between medicine and one of history\'s most formidable diseases.'},
+  {title:'Seven Brief Lessons on Physics',author:'Carlo Rovelli',genre:'science',isbn:'9780399184413',price:12.99,eprice:5.99,desc:'Seven elegant lessons that distil the greatest developments of 20th-century physics — from relativity and quantum mechanics to the nature of time and black holes.'},
+  {title:'The Double Helix',author:'James D. Watson',genre:'science',isbn:'9780743216302',price:12.99,eprice:5.99,desc:'Watson\'s personal account of the race to discover the structure of DNA — a gripping scientific adventure story full of competition, collaboration, and breakthrough.'},
+  {title:'Crime and Punishment',author:'Fyodor Dostoevsky',genre:'classic',isbn:'9780140449136',price:12.99,eprice:5.99,desc:'A penniless student commits a murder he believes is philosophically justified, then spirals into psychological torment in Dostoevsky\'s towering masterwork.'},
+  {title:'Moby Dick',author:'Herman Melville',genre:'classic',isbn:'9780142437247',price:12.99,eprice:5.49,desc:'Captain Ahab\'s obsessive quest to hunt the white sperm whale Moby Dick leads his crew to ruin — a dense, poetic meditation on obsession, nature, and fate.'},
+  {title:'Anna Karenina',author:'Leo Tolstoy',genre:'classic',isbn:'9780143035008',price:13.99,eprice:6.49,desc:'A beautiful Russian aristocrat caught between passion and duty destroys her marriage and herself in Tolstoy\'s sweeping and psychologically complex masterpiece.'},
+  {title:'Wuthering Heights',author:'Emily Bronte',genre:'classic',isbn:'9780141439556',price:10.99,eprice:4.99,desc:'The tempestuous love story of Heathcliff and Catherine Earnshaw, set against the bleak Yorkshire moors — Gothic, dark, and passionately romantic.'},
+  {title:'Don Quixote',author:'Miguel de Cervantes',genre:'classic',isbn:'9780060934347',price:13.99,eprice:5.99,desc:'Often called the first modern novel, it follows a man who loses his mind reading chivalric romances and sets out on a quest as a knight-errant with his peasant squire.'},
+  {title:'The Brothers Karamazov',author:'Fyodor Dostoevsky',genre:'classic',isbn:'9780374528379',price:14.99,eprice:6.99,desc:'Dostoevsky\'s final and greatest novel — a spiritual drama of moral struggles over faith, doubt, and free will played out in the lives of three brothers and their father\'s murder.'},
+  {title:'Middlemarch',author:'George Eliot',genre:'classic',isbn:'9780141439549',price:12.99,eprice:5.49,desc:'A sweeping portrait of English provincial life following multiple characters in a Midlands town, exploring marriage, politics, religion, and reform in the 1830s.'},
+  {title:'One Hundred Years of Solitude',author:'Gabriel Garcia Marquez',genre:'classic',isbn:'9780060883287',price:13.99,eprice:6.49,desc:'The multigenerational story of the Buendia family in the fictional town of Macondo — the founding text of magical realism and one of the greatest novels ever written.'},
+  {title:'Ulysses',author:'James Joyce',genre:'classic',isbn:'9780199535675',price:13.99,eprice:5.99,desc:'A modernist masterpiece following Leopold Bloom and Stephen Dedalus through a single day in Dublin on 16 June 1904, mirroring the structure of Homer\'s Odyssey.'},
+  {title:'War and Peace',author:'Leo Tolstoy',genre:'classic',isbn:'9780140447934',price:14.99,eprice:6.99,desc:'Tolstoy\'s epic novel follows five aristocratic Russian families through Napoleon\'s invasion of Russia, interweaving love, war, philosophy, and history.'},
+  {title:'Outlander',author:'Diana Gabaldon',genre:'romance',isbn:'9780440212560',price:15.99,eprice:7.99,desc:'A 1945 British combat nurse is transported back to 18th-century Scotland and falls in love with a Highland warrior, torn between two very different lives and times.'},
+  {title:'The Notebook',author:'Nicholas Sparks',genre:'romance',isbn:'9780446605236',price:12.99,eprice:5.99,desc:'The story of Noah and Allie, two young lovers from different worlds in 1940s North Carolina, and the tender devotion that endures through decades of separation.'},
+  {title:'Me Before You',author:'Jojo Moyes',genre:'romance',isbn:'9780143124542',price:13.99,eprice:6.49,desc:'A small-town girl becomes a caregiver for a recently paralysed man, and the two form an unexpected bond that challenges both of them to think beyond their circumstances.'},
+  {title:'It Ends with Us',author:'Colleen Hoover',genre:'romance',isbn:'9781501110368',price:13.99,eprice:6.49,desc:'A woman\'s difficult romance forces her to make the hardest decision of her life in this emotionally raw novel about love, cycles of abuse, and finding strength.'},
+  {title:'The Kiss Quotient',author:'Helen Hoang',genre:'romance',isbn:'9780451490803',price:13.99,eprice:6.49,desc:'An econometrician with Asperger syndrome hires a male escort to teach her about love and romance — a witty, warm, and deeply charming debut novel.'},
+];
+    const isbn = new URLSearchParams(window.location.search).get('isbn');
+    const book = BOOKS.find(b => b.isbn === isbn);
+    if (book) {
+      document.getElementById('detailCover').src = 'https://covers.openlibrary.org/b/isbn/' + isbn + '-L.jpg';
+      document.getElementById('detailCover').alt = book.title;
+      document.getElementById('detailGenre').textContent = book.genre.replace('-',' ').toUpperCase();
+      document.getElementById('detailTitle').textContent = book.title;
+      document.getElementById('detailAuthor').textContent = 'by ' + book.author;
+      document.getElementById('detailDesc').textContent = book.desc;
+      document.getElementById('detailPrice').textContent = '$' + book.price.toFixed(2);
+      document.getElementById('detailEprice').textContent = '$' + book.eprice.toFixed(2);
+      document.title = book.title + ' — The Reading Vault';
+      document.getElementById('addCartBtn').onclick = () => addToCart(book.title, book.author, book.price, isbn);
+      document.getElementById('addEbookBtn').onclick = () => addToCart(book.title + ' (Ebook)', book.author, book.eprice, isbn + '_e');
+      const wishBtn = document.getElementById('wishBtn');
+      if (isWished(isbn)) { wishBtn.textContent = '♥ In Wishlist'; wishBtn.classList.add('wished'); }
+      wishBtn.onclick = () => {
+        toggleWishlist(isbn, book.title, book.author, book.price);
+        const w = isWished(isbn);
+        wishBtn.textContent = w ? '♥ In Wishlist' : '♡ Add to Wishlist';
+        wishBtn.classList.toggle('wished', w);
+      };
+    }
+  </script>
+  
+  
+  
+  <script src="app.js"></script>
+</body></html>

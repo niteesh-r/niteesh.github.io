@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart — The Reading Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+  <style>
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none;
+      align-items: center; justify-content: center; z-index: 2000;
+    }
+    .modal-overlay.show { display: flex; }
+    .payment-modal {
+      background: var(--ivory); padding: 32px; width: 100%; max-width: 400px;
+      position: relative; border: 1px solid var(--border); color: var(--charcoal);
+    }
+    body.dark .payment-modal { background: var(--charcoal); color: var(--ivory); }
+    .payment-close {
+      position: absolute; top: 16px; right: 20px; font-size: 1.2rem;
+      cursor: pointer; background: none; border: none; color: var(--muted);
+    }
+    .payment-options { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+    .pay-opt-btn {
+      padding: 12px; border: 1px solid var(--border); background: transparent;
+      cursor: pointer; font-family: var(--font-sans); color: var(--charcoal); transition: all 0.2s;
+    }
+    body.dark .pay-opt-btn { color: var(--ivory); }
+    .pay-opt-btn:hover { border-color: var(--gold); }
+    .pay-content { display: none; margin-top: 20px; text-align: center; }
+    .pay-content.active { display: block; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">The <span>Reading</span> Vault</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+        <div class="nav-search-wrap" style="position:relative; display:flex; align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; color:var(--muted); pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="globalSearch" class="nav-search-input" placeholder="Search books..." aria-label="Search books" style="padding-left:34px;" />
+    </div>
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+    <a href="wishlist.html" class="nav-wish" title="Wishlist" aria-label="Wishlist">♡</a>
+    <a href="cart.html" class="nav-cart-link" style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Cart <span class="cart-count"></span></a>
+    <a href="profile.html" class="nav-profile-link">Profile</a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </nav>
+  <div class="page-header"><span>Your selections</span><h1>Shopping Cart</h1></div>
+  <div class="cart-page">
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary" id="cartSummary"></div>
+  </div>
+
+  <div class="modal-overlay" id="payModal">
+    <div class="payment-modal">
+      <button class="payment-close" onclick="closePayModal()">×</button>
+      <h2 style="font-family: var(--font-serif); font-size: 1.6rem;">Select Payment</h2>
+      <div class="payment-options">
+        <button class="pay-opt-btn" onclick="showPay('upi')">UPI (GPay, PhonePe)</button>
+        <button class="pay-opt-btn" onclick="showPay('card')">Credit/Debit Card</button>
+        <button class="pay-opt-btn" onclick="showPay('cod')">Cash on Delivery</button>
+      </div>
+
+      <div id="pay-upi" class="pay-content">
+        <p style="font-size: 0.9rem; margin-bottom: 12px;">Scan the QR code to pay:</p>
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=thereadingvault@upi" alt="UPI QR" style="width: 150px; height: 150px; border: 4px solid white; border-radius: 8px;">
+        <button class="btn-primary" style="margin-top:20px; width:100%;" onclick="finalizeCheckout('UPI')">I have paid</button>
+      </div>
+
+      <div id="pay-card" class="pay-content">
+        <input type="text" placeholder="Card Number" style="width:100%; padding:10px; margin-bottom:10px; font-family: var(--font-sans); border: 1px solid var(--border); background: transparent; color: inherit;">
+        <div style="display:flex; gap:10px; margin-bottom:10px;">
+          <input type="text" placeholder="MM/YY" style="flex:1; padding:10px; font-family: var(--font-sans); border: 1px solid var(--border); background: transparent; color: inherit;">
+          <input type="text" placeholder="CVV" style="flex:1; padding:10px; font-family: var(--font-sans); border: 1px solid var(--border); background: transparent; color: inherit;">
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="finalizeCheckout('Card')">Pay Now</button>
+      </div>
+
+      <div id="pay-cod" class="pay-content">
+        <p style="font-size: 0.9rem; margin-bottom: 20px;">You will pay with cash upon delivery.</p>
+        <button class="btn-primary" style="width:100%;" onclick="finalizeCheckout('Cash on Delivery')">Confirm Order</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">The <span>Reading</span> Vault</div>
+    <p class="footer-copy">&copy; 2026 The Reading Vault. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="shop.html">Shop</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+  <script src="app.js"></script>
+  <script>
+    function renderCart() {
+      const cart = getCart();
+      const itemsEl = document.getElementById('cartItems');
+      const summaryEl = document.getElementById('cartSummary');
+      if (cart.length === 0) {
+        itemsEl.innerHTML = '<p class="cart-empty">Your cart is empty. <a href="shop.html">Browse books</a></p>';
+        summaryEl.innerHTML = '';
+        return;
+      }
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/${item.isbn.replace('_e','')}-L.jpg" alt="${item.title}" class="cart-item-img"/>
+          <div class="cart-item-info">
+            <h3 class="cart-item-title">${item.title}</h3>
+            <p class="cart-item-author">${item.author}</p>
+            <div class="cart-item-controls">
+              <button onclick="changeQty('${item.isbn}',-1)">−</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${item.isbn}',1)">+</button>
+              <button class="cart-remove" onclick="removeFromCart('${item.isbn}');renderCart()">Remove</button>
+            </div>
+          </div>
+          <p class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</p>
+        </div>`).join('');
+      const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+      const count = cart.reduce((s,i) => s + i.qty, 0);
+      summaryEl.innerHTML = `
+        <div class="cart-summary-box">
+          <h2 class="section-title">Order Summary</h2>
+          <div class="summary-row"><span>Items (${count})</span><span>$${total.toFixed(2)}</span></div>
+          <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+          <div class="summary-row summary-total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+          <div style="display: flex; gap: 10px; margin-top: 20px;">
+            <a href="shop.html" class="btn-outline" style="flex: 1; text-align: center; padding: 12px 10px;">Continue Shopping</a>
+            <button class="btn-primary" style="flex: 1; padding: 12px 10px;" onclick="checkout()">Checkout</button>
+          </div>
+        </div>`;
+    }
+    function changeQty(isbn, delta) {
+      const cart = getCart();
+      const item = cart.find(i => i.isbn === isbn);
+      if (item) { item.qty += delta; if (item.qty <= 0) removeFromCart(isbn); else saveCart(cart); }
+      updateCartCount(); renderCart();
+    }
+    function checkout() {
+      if (localStorage.getItem('trv_logged_in') !== 'true') {
+        window.location.href = 'login.html';
+        return;
+      }
+      document.getElementById('payModal').classList.add('show');
+    }
+    
+    function closePayModal() {
+      document.getElementById('payModal').classList.remove('show');
+      document.querySelectorAll('.pay-content').forEach(el => el.classList.remove('active'));
+    }
+
+    function showPay(method) {
+      document.querySelectorAll('.pay-content').forEach(el => el.classList.remove('active'));
+      document.getElementById('pay-' + method).classList.add('active');
+    }
+
+    function finalizeCheckout(method) {
+      const cart = getCart();
+      const orders = JSON.parse(localStorage.getItem('trv_orders') || '[]');
+      orders.push({date: new Date().toLocaleDateString(), items: cart, total: cart.reduce((s,i)=>s+i.price*i.qty,0).toFixed(2), method});
+      localStorage.setItem('trv_orders', JSON.stringify(orders));
+      saveCart([]);
+      updateCartCount();
+      
+      closePayModal();
+      
+      if (method === 'Cash on Delivery') {
+        showToast('Thank you for ordering! Pay on delivery.');
+      } else {
+        showToast('Payment successful! Thank you for ordering.');
+      }
+      
+      setTimeout(() => renderCart(), 500);
+    }
+    document.addEventListener('DOMContentLoaded', renderCart);
+  </script>
+</body></html>

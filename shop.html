@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop — The Reading Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">The <span>Reading</span> Vault</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="ebook.html">Ebook</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+        <div class="nav-search-wrap" style="position:relative; display:flex; align-items:center;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute; left:12px; color:var(--muted); pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" id="globalSearch" class="nav-search-input" placeholder="Search books..." aria-label="Search books" style="padding-left:34px;" />
+    </div>
+    <button class="dark-toggle" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+    <a href="wishlist.html" class="nav-wish" title="Wishlist" aria-label="Wishlist">♡</a>
+    <a href="cart.html" class="nav-cart-link" style="display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg> Cart <span class="cart-count"></span></a>
+    <a href="profile.html" class="nav-profile-link">Profile</a>
+    <button class="mobile-nav-toggle" onclick="toggleMobileNav()">☰</button>
+  </nav>
+  <div class="page-header"><span>Browse our collection</span><h1>The Shop</h1></div>
+  <div class="shop-controls">
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by title or author..."/>
+      <button onclick="applySearch()">Search</button>
+    </div>
+    <div class="genre-filters">
+      <span class="filter-label">Filter by:</span>
+      <button class="filter-btn active" onclick="filterBooks('all',this)">All</button>
+      <button class="filter-btn" onclick="filterBooks('fiction',this)">Fiction</button>
+      <button class="filter-btn" onclick="filterBooks('non-fiction',this)">Non-Fiction</button>
+      <button class="filter-btn" onclick="filterBooks('mystery',this)">Mystery</button>
+      <button class="filter-btn" onclick="filterBooks('self-help',this)">Self-Help</button>
+      <button class="filter-btn" onclick="filterBooks('classic',this)">Classic</button>
+      <button class="filter-btn" onclick="filterBooks('romance',this)">Romance</button>
+      <button class="filter-btn" onclick="filterBooks('science',this)">Science</button>
+    </div>
+  </div>
+  <p class="results-info" id="resultsInfo">Showing all books</p>
+  <section class="shop-grid-section">
+    <div class="books-grid" id="booksGrid">
+      <div class="book-card" data-genre="fiction" data-title="the midnight library" data-author="matt haig">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780525559474'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg" alt="The Midnight Library"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780525559474'">The Midnight Library</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Matt Haig</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780525559474" onclick="toggleWishlist('9780525559474','The Midnight Library','Matt Haig',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Midnight Library','Matt Haig',14.99,'9780525559474')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="atomic habits" data-author="james clear">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780735211292'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" alt="Atomic Habits"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780735211292'">Atomic Habits</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">James Clear</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780735211292" onclick="toggleWishlist('9780735211292','Atomic Habits','James Clear',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Atomic Habits','James Clear',16.99,'9780735211292')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="the great gatsby" data-author="f. scott fitzgerald">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780743273565'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg" alt="The Great Gatsby"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780743273565'">The Great Gatsby</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">F. Scott Fitzgerald</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780743273565" onclick="toggleWishlist('9780743273565','The Great Gatsby','F. Scott Fitzgerald',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Great Gatsby','F. Scott Fitzgerald',11.99,'9780743273565')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the silent patient" data-author="alex michaelides">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781250301697'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg" alt="The Silent Patient"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781250301697'">The Silent Patient</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Alex Michaelides</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781250301697" onclick="toggleWishlist('9781250301697','The Silent Patient','Alex Michaelides',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Silent Patient','Alex Michaelides',13.99,'9781250301697')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="sapiens" data-author="yuval noah harari">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780062316097'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg" alt="Sapiens"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780062316097'">Sapiens</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Yuval Noah Harari</p>
+          <p class="book-price">$17.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780062316097" onclick="toggleWishlist('9780062316097','Sapiens','Yuval Noah Harari',17.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Sapiens','Yuval Noah Harari',17.99,'9780062316097')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="a brief history of time" data-author="stephen hawking">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780553380163'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg" alt="A Brief History of Time"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780553380163'">A Brief History of Time</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Stephen Hawking</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780553380163" onclick="toggleWishlist('9780553380163','A Brief History of Time','Stephen Hawking',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('A Brief History of Time','Stephen Hawking',12.99,'9780553380163')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="pride and prejudice" data-author="jane austen">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780141439518'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg" alt="Pride and Prejudice"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780141439518'">Pride and Prejudice</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Jane Austen</p>
+          <p class="book-price">$9.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780141439518" onclick="toggleWishlist('9780141439518','Pride and Prejudice','Jane Austen',9.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Pride and Prejudice','Jane Austen',9.99,'9780141439518')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the alchemist" data-author="paulo coelho">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780062315007'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" alt="The Alchemist"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780062315007'">The Alchemist</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Paulo Coelho</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780062315007" onclick="toggleWishlist('9780062315007','The Alchemist','Paulo Coelho',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Alchemist','Paulo Coelho',12.99,'9780062315007')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the hobbit" data-author="j.r.r. tolkien">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780547928227'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg" alt="The Hobbit"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780547928227'">The Hobbit</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">J.R.R. Tolkien</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780547928227" onclick="toggleWishlist('9780547928227','The Hobbit','J.R.R. Tolkien',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Hobbit','J.R.R. Tolkien',13.99,'9780547928227')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="harry potter and the philosopher's stone" data-author="j.k. rowling">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780747532743'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780747532743-L.jpg" alt="Harry Potter and the Philosopher's Stone"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780747532743'">Harry Potter and the Philosopher's Stone</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">J.K. Rowling</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780747532743" onclick="toggleWishlist('9780747532743','Harry Potter and the Philosopher's Stone','J.K. Rowling',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Harry Potter and the Philosopher's Stone','J.K. Rowling',15.99,'9780747532743')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the da vinci code" data-author="dan brown">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307474278'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307474278-L.jpg" alt="The Da Vinci Code"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307474278'">The Da Vinci Code</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Dan Brown</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307474278" onclick="toggleWishlist('9780307474278','The Da Vinci Code','Dan Brown',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Da Vinci Code','Dan Brown',14.99,'9780307474278')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="gone girl" data-author="gillian flynn">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307588371'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307588371-L.jpg" alt="Gone Girl"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307588371'">Gone Girl</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Gillian Flynn</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307588371" onclick="toggleWishlist('9780307588371','Gone Girl','Gillian Flynn',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Gone Girl','Gillian Flynn',13.99,'9780307588371')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="dune" data-author="frank herbert">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780441013593'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780441013593-L.jpg" alt="Dune"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780441013593'">Dune</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Frank Herbert</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780441013593" onclick="toggleWishlist('9780441013593','Dune','Frank Herbert',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Dune','Frank Herbert',16.99,'9780441013593')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="thinking fast and slow" data-author="daniel kahneman">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780374533557'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg" alt="Thinking Fast and Slow"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780374533557'">Thinking Fast and Slow</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Daniel Kahneman</p>
+          <p class="book-price">$17.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780374533557" onclick="toggleWishlist('9780374533557','Thinking Fast and Slow','Daniel Kahneman',17.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Thinking Fast and Slow','Daniel Kahneman',17.99,'9780374533557')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="the power of now" data-author="eckhart tolle">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781577314806'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781577314806-L.jpg" alt="The Power of Now"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781577314806'">The Power of Now</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Eckhart Tolle</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781577314806" onclick="toggleWishlist('9781577314806','The Power of Now','Eckhart Tolle',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Power of Now','Eckhart Tolle',12.99,'9781577314806')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="a short history of nearly everything" data-author="bill bryson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780767908184'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780767908184-L.jpg" alt="A Short History of Nearly Everything"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780767908184'">A Short History of Nearly Everything</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Bill Bryson</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780767908184" onclick="toggleWishlist('9780767908184','A Short History of Nearly Everything','Bill Bryson',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('A Short History of Nearly Everything','Bill Bryson',15.99,'9780767908184')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the hunger games" data-author="suzanne collins">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780439023481'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780439023481-L.jpg" alt="The Hunger Games"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780439023481'">The Hunger Games</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Suzanne Collins</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780439023481" onclick="toggleWishlist('9780439023481','The Hunger Games','Suzanne Collins',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Hunger Games','Suzanne Collins',12.99,'9780439023481')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="jane eyre" data-author="charlotte bronte">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780141441146'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780141441146-L.jpg" alt="Jane Eyre"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780141441146'">Jane Eyre</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Charlotte Bronte</p>
+          <p class="book-price">$10.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780141441146" onclick="toggleWishlist('9780141441146','Jane Eyre','Charlotte Bronte',10.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Jane Eyre','Charlotte Bronte',10.99,'9780141441146')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="the lean startup" data-author="eric ries">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307887894'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307887894-L.jpg" alt="The Lean Startup"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307887894'">The Lean Startup</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Eric Ries</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307887894" onclick="toggleWishlist('9780307887894','The Lean Startup','Eric Ries',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Lean Startup','Eric Ries',16.99,'9780307887894')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="cosmos" data-author="carl sagan">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780345331359'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780345331359-L.jpg" alt="Cosmos"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780345331359'">Cosmos</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Carl Sagan</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780345331359" onclick="toggleWishlist('9780345331359','Cosmos','Carl Sagan',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Cosmos','Carl Sagan',14.99,'9780345331359')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="1984" data-author="george orwell">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780451524935'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg" alt="1984"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780451524935'">1984</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">George Orwell</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780451524935" onclick="toggleWishlist('9780451524935','1984','George Orwell',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('1984','George Orwell',11.99,'9780451524935')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="to kill a mockingbird" data-author="harper lee">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780061935466'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780061935466-L.jpg" alt="To Kill a Mockingbird"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780061935466'">To Kill a Mockingbird</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Harper Lee</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780061935466" onclick="toggleWishlist('9780061935466','To Kill a Mockingbird','Harper Lee',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('To Kill a Mockingbird','Harper Lee',12.99,'9780061935466')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="brave new world" data-author="aldous huxley">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780060850524'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780060850524-L.jpg" alt="Brave New World"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780060850524'">Brave New World</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Aldous Huxley</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780060850524" onclick="toggleWishlist('9780060850524','Brave New World','Aldous Huxley',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Brave New World','Aldous Huxley',11.99,'9780060850524')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the catcher in the rye" data-author="j.d. salinger">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780316769174'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780316769174-L.jpg" alt="The Catcher in the Rye"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780316769174'">The Catcher in the Rye</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">J.D. Salinger</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780316769174" onclick="toggleWishlist('9780316769174','The Catcher in the Rye','J.D. Salinger',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Catcher in the Rye','J.D. Salinger',12.99,'9780316769174')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="of mice and men" data-author="john steinbeck">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780140177398'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780140177398-L.jpg" alt="Of Mice and Men"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780140177398'">Of Mice and Men</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">John Steinbeck</p>
+          <p class="book-price">$10.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780140177398" onclick="toggleWishlist('9780140177398','Of Mice and Men','John Steinbeck',10.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Of Mice and Men','John Steinbeck',10.99,'9780140177398')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="lord of the flies" data-author="william golding">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780571191475'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780571191475-L.jpg" alt="Lord of the Flies"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780571191475'">Lord of the Flies</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">William Golding</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780571191475" onclick="toggleWishlist('9780571191475','Lord of the Flies','William Golding',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Lord of the Flies','William Golding',11.99,'9780571191475')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the road" data-author="cormac mccarthy">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307387899'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307387899-L.jpg" alt="The Road"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307387899'">The Road</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Cormac McCarthy</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307387899" onclick="toggleWishlist('9780307387899','The Road','Cormac McCarthy',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Road','Cormac McCarthy',13.99,'9780307387899')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="animal farm" data-author="george orwell">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780451526342'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780451526342-L.jpg" alt="Animal Farm"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780451526342'">Animal Farm</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">George Orwell</p>
+          <p class="book-price">$9.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780451526342" onclick="toggleWishlist('9780451526342','Animal Farm','George Orwell',9.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Animal Farm','George Orwell',9.99,'9780451526342')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="beloved" data-author="toni morrison">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781400033416'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781400033416-L.jpg" alt="Beloved"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781400033416'">Beloved</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Toni Morrison</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781400033416" onclick="toggleWishlist('9781400033416','Beloved','Toni Morrison',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Beloved','Toni Morrison',13.99,'9781400033416')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the kite runner" data-author="khaled hosseini">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781594631931'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781594631931-L.jpg" alt="The Kite Runner"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781594631931'">The Kite Runner</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Khaled Hosseini</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781594631931" onclick="toggleWishlist('9781594631931','The Kite Runner','Khaled Hosseini',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Kite Runner','Khaled Hosseini',14.99,'9781594631931')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the handmaid's tale" data-author="margaret atwood">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780385490818'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780385490818-L.jpg" alt="The Handmaid's Tale"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780385490818'">The Handmaid's Tale</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Margaret Atwood</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780385490818" onclick="toggleWishlist('9780385490818','The Handmaid\'s Tale','Margaret Atwood',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Handmaid\'s Tale','Margaret Atwood',13.99,'9780385490818')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="life of pi" data-author="yann martel">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780156027328'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780156027328-L.jpg" alt="Life of Pi"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780156027328'">Life of Pi</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Yann Martel</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780156027328" onclick="toggleWishlist('9780156027328','Life of Pi','Yann Martel',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Life of Pi','Yann Martel',13.99,'9780156027328')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the book thief" data-author="markus zusak">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780375842207'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg" alt="The Book Thief"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780375842207'">The Book Thief</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Markus Zusak</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780375842207" onclick="toggleWishlist('9780375842207','The Book Thief','Markus Zusak',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Book Thief','Markus Zusak',13.99,'9780375842207')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="a thousand splendid suns" data-author="khaled hosseini">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781594489501'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781594489501-L.jpg" alt="A Thousand Splendid Suns"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781594489501'">A Thousand Splendid Suns</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Khaled Hosseini</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781594489501" onclick="toggleWishlist('9781594489501','A Thousand Splendid Suns','Khaled Hosseini',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('A Thousand Splendid Suns','Khaled Hosseini',14.99,'9781594489501')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the color purple" data-author="alice walker">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780156028356'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780156028356-L.jpg" alt="The Color Purple"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780156028356'">The Color Purple</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Alice Walker</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780156028356" onclick="toggleWishlist('9780156028356','The Color Purple','Alice Walker',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Color Purple','Alice Walker',12.99,'9780156028356')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="normal people" data-author="sally rooney">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780571334650'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780571334650-L.jpg" alt="Normal People"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780571334650'">Normal People</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Sally Rooney</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780571334650" onclick="toggleWishlist('9780571334650','Normal People','Sally Rooney',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Normal People','Sally Rooney',13.99,'9780571334650')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="where the crawdads sing" data-author="delia owens">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780735224292'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780735224292-L.jpg" alt="Where the Crawdads Sing"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780735224292'">Where the Crawdads Sing</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Delia Owens</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780735224292" onclick="toggleWishlist('9780735224292','Where the Crawdads Sing','Delia Owens',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Where the Crawdads Sing','Delia Owens',14.99,'9780735224292')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="the fault in our stars" data-author="john green">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780525478812'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780525478812-L.jpg" alt="The Fault in Our Stars"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780525478812'">The Fault in Our Stars</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">John Green</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780525478812" onclick="toggleWishlist('9780525478812','The Fault in Our Stars','John Green',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Fault in Our Stars','John Green',12.99,'9780525478812')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="cloud atlas" data-author="david mitchell">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780375507250'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780375507250-L.jpg" alt="Cloud Atlas"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780375507250'">Cloud Atlas</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">David Mitchell</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780375507250" onclick="toggleWishlist('9780375507250','Cloud Atlas','David Mitchell',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Cloud Atlas','David Mitchell',15.99,'9780375507250')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="fiction" data-title="never let me go" data-author="kazuo ishiguro">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781400078776'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781400078776-L.jpg" alt="Never Let Me Go"/>
+          
+        </div>
+        <p class="book-genre">Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781400078776'">Never Let Me Go</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Kazuo Ishiguro</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781400078776" onclick="toggleWishlist('9781400078776','Never Let Me Go','Kazuo Ishiguro',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Never Let Me Go','Kazuo Ishiguro',13.99,'9781400078776')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="and then there were none" data-author="agatha christie">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780062073488'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062073488-L.jpg" alt="And Then There Were None"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780062073488'">And Then There Were None</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Agatha Christie</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780062073488" onclick="toggleWishlist('9780062073488','And Then There Were None','Agatha Christie',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('And Then There Were None','Agatha Christie',11.99,'9780062073488')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the girl with the dragon tattoo" data-author="stieg larsson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307454546'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307454546-L.jpg" alt="The Girl with the Dragon Tattoo"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307454546'">The Girl with the Dragon Tattoo</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Stieg Larsson</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307454546" onclick="toggleWishlist('9780307454546','The Girl with the Dragon Tattoo','Stieg Larsson',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Girl with the Dragon Tattoo','Stieg Larsson',14.99,'9780307454546')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="big little lies" data-author="liane moriarty">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780399167065'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780399167065-L.jpg" alt="Big Little Lies"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780399167065'">Big Little Lies</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Liane Moriarty</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780399167065" onclick="toggleWishlist('9780399167065','Big Little Lies','Liane Moriarty',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Big Little Lies','Liane Moriarty',14.99,'9780399167065')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="in the woods" data-author="tana french">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780143113492'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780143113492-L.jpg" alt="In the Woods"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780143113492'">In the Woods</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Tana French</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780143113492" onclick="toggleWishlist('9780143113492','In the Woods','Tana French',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('In the Woods','Tana French',13.99,'9780143113492')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the woman in the window" data-author="a.j. finn">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780062678416'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062678416-L.jpg" alt="The Woman in the Window"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780062678416'">The Woman in the Window</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">A.J. Finn</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780062678416" onclick="toggleWishlist('9780062678416','The Woman in the Window','A.J. Finn',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Woman in the Window','A.J. Finn',13.99,'9780062678416')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="rebecca" data-author="daphne du maurier">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780380730407'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780380730407-L.jpg" alt="Rebecca"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780380730407'">Rebecca</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Daphne du Maurier</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780380730407" onclick="toggleWishlist('9780380730407','Rebecca','Daphne du Maurier',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Rebecca','Daphne du Maurier',12.99,'9780380730407')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the no. 1 ladies detective agency" data-author="alexander mccall smith">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781400034772'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781400034772-L.jpg" alt="The No. 1 Ladies Detective Agency"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781400034772'">The No. 1 Ladies Detective Agency</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Alexander McCall Smith</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781400034772" onclick="toggleWishlist('9781400034772','The No. 1 Ladies Detective Agency','Alexander McCall Smith',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The No. 1 Ladies Detective Agency','Alexander McCall Smith',12.99,'9781400034772')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="sharp objects" data-author="gillian flynn">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780307341556'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780307341556-L.jpg" alt="Sharp Objects"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780307341556'">Sharp Objects</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Gillian Flynn</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780307341556" onclick="toggleWishlist('9780307341556','Sharp Objects','Gillian Flynn',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Sharp Objects','Gillian Flynn',13.99,'9780307341556')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="the thursday murder club" data-author="richard osman">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781984880963'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781984880963-L.jpg" alt="The Thursday Murder Club"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781984880963'">The Thursday Murder Club</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Richard Osman</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781984880963" onclick="toggleWishlist('9781984880963','The Thursday Murder Club','Richard Osman',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Thursday Murder Club','Richard Osman',14.99,'9781984880963')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="mystery" data-title="verity" data-author="colleen hoover">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781538724736'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781538724736-L.jpg" alt="Verity"/>
+          
+        </div>
+        <p class="book-genre">Mystery</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781538724736'">Verity</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Colleen Hoover</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781538724736" onclick="toggleWishlist('9781538724736','Verity','Colleen Hoover',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Verity','Colleen Hoover',14.99,'9781538724736')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="educated" data-author="tara westover">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780399590504'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg" alt="Educated"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780399590504'">Educated</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Tara Westover</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780399590504" onclick="toggleWishlist('9780399590504','Educated','Tara Westover',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Educated','Tara Westover',15.99,'9780399590504')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="becoming" data-author="michelle obama">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781524763138'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781524763138-L.jpg" alt="Becoming"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781524763138'">Becoming</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Michelle Obama</p>
+          <p class="book-price">$17.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781524763138" onclick="toggleWishlist('9781524763138','Becoming','Michelle Obama',17.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Becoming','Michelle Obama',17.99,'9781524763138')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="the body" data-author="bill bryson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780385539302'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780385539302-L.jpg" alt="The Body"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780385539302'">The Body</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Bill Bryson</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780385539302" onclick="toggleWishlist('9780385539302','The Body','Bill Bryson',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Body','Bill Bryson',16.99,'9780385539302')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="outliers" data-author="malcolm gladwell">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780316017923'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780316017923-L.jpg" alt="Outliers"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780316017923'">Outliers</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Malcolm Gladwell</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780316017923" onclick="toggleWishlist('9780316017923','Outliers','Malcolm Gladwell',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Outliers','Malcolm Gladwell',15.99,'9780316017923')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="the tipping point" data-author="malcolm gladwell">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780316346627'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780316346627-L.jpg" alt="The Tipping Point"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780316346627'">The Tipping Point</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Malcolm Gladwell</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780316346627" onclick="toggleWishlist('9780316346627','The Tipping Point','Malcolm Gladwell',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Tipping Point','Malcolm Gladwell',14.99,'9780316346627')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="when breath becomes air" data-author="paul kalanithi">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780812988406'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780812988406-L.jpg" alt="When Breath Becomes Air"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780812988406'">When Breath Becomes Air</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Paul Kalanithi</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780812988406" onclick="toggleWishlist('9780812988406','When Breath Becomes Air','Paul Kalanithi',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('When Breath Becomes Air','Paul Kalanithi',14.99,'9780812988406')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="the immortal life of henrietta lacks" data-author="rebecca skloot">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781400052189'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781400052189-L.jpg" alt="The Immortal Life of Henrietta Lacks"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781400052189'">The Immortal Life of Henrietta Lacks</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Rebecca Skloot</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781400052189" onclick="toggleWishlist('9781400052189','The Immortal Life of Henrietta Lacks','Rebecca Skloot',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Immortal Life of Henrietta Lacks','Rebecca Skloot',15.99,'9781400052189')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="freakonomics" data-author="steven d. levitt">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780060731335'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780060731335-L.jpg" alt="Freakonomics"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780060731335'">Freakonomics</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Steven D. Levitt</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780060731335" onclick="toggleWishlist('9780060731335','Freakonomics','Steven D. Levitt',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Freakonomics','Steven D. Levitt',14.99,'9780060731335')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="born a crime" data-author="trevor noah">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780399588174'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780399588174-L.jpg" alt="Born a Crime"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780399588174'">Born a Crime</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Trevor Noah</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780399588174" onclick="toggleWishlist('9780399588174','Born a Crime','Trevor Noah',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Born a Crime','Trevor Noah',15.99,'9780399588174')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="non-fiction" data-title="shoe dog" data-author="phil knight">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781501135927'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781501135927-L.jpg" alt="Shoe Dog"/>
+          
+        </div>
+        <p class="book-genre">Non Fiction</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781501135927'">Shoe Dog</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Phil Knight</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781501135927" onclick="toggleWishlist('9781501135927','Shoe Dog','Phil Knight',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Shoe Dog','Phil Knight',16.99,'9781501135927')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="the 7 habits of highly effective people" data-author="stephen r. covey">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780743269513'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780743269513-L.jpg" alt="The 7 Habits of Highly Effective People"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780743269513'">The 7 Habits of Highly Effective People</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Stephen R. Covey</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780743269513" onclick="toggleWishlist('9780743269513','The 7 Habits of Highly Effective People','Stephen R. Covey',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The 7 Habits of Highly Effective People','Stephen R. Covey',16.99,'9780743269513')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="man's search for meaning" data-author="viktor e. frankl">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780807014271'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780807014271-L.jpg" alt="Man's Search for Meaning"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780807014271'">Man's Search for Meaning</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Viktor E. Frankl</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780807014271" onclick="toggleWishlist('9780807014271','Man\'s Search for Meaning','Viktor E. Frankl',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Man\'s Search for Meaning','Viktor E. Frankl',12.99,'9780807014271')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="daring greatly" data-author="brene brown">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781592408412'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781592408412-L.jpg" alt="Daring Greatly"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781592408412'">Daring Greatly</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Brene Brown</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781592408412" onclick="toggleWishlist('9781592408412','Daring Greatly','Brene Brown',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Daring Greatly','Brene Brown',15.99,'9781592408412')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="the subtle art of not giving a f*ck" data-author="mark manson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780062457714'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780062457714-L.jpg" alt="The Subtle Art of Not Giving a F*ck"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780062457714'">The Subtle Art of Not Giving a F*ck</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Mark Manson</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780062457714" onclick="toggleWishlist('9780062457714','The Subtle Art of Not Giving a F*ck','Mark Manson',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Subtle Art of Not Giving a F*ck','Mark Manson',14.99,'9780062457714')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="you are a badass" data-author="jen sincero">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780762447695'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780762447695-L.jpg" alt="You Are a Badass"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780762447695'">You Are a Badass</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Jen Sincero</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780762447695" onclick="toggleWishlist('9780762447695','You Are a Badass','Jen Sincero',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('You Are a Badass','Jen Sincero',14.99,'9780762447695')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="think and grow rich" data-author="napoleon hill">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781585424337'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" alt="Think and Grow Rich"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781585424337'">Think and Grow Rich</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Napoleon Hill</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781585424337" onclick="toggleWishlist('9781585424337','Think and Grow Rich','Napoleon Hill',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Think and Grow Rich','Napoleon Hill',12.99,'9781585424337')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="mindset" data-author="carol s. dweck">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780345472328'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780345472328-L.jpg" alt="Mindset"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780345472328'">Mindset</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Carol S. Dweck</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780345472328" onclick="toggleWishlist('9780345472328','Mindset','Carol S. Dweck',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Mindset','Carol S. Dweck',14.99,'9780345472328')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="the four agreements" data-author="don miguel ruiz">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781878424501'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781878424501-L.jpg" alt="The Four Agreements"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781878424501'">The Four Agreements</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Don Miguel Ruiz</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781878424501" onclick="toggleWishlist('9781878424501','The Four Agreements','Don Miguel Ruiz',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Four Agreements','Don Miguel Ruiz',12.99,'9781878424501')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="essentialism" data-author="greg mckeown">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780804137386'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780804137386-L.jpg" alt="Essentialism"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780804137386'">Essentialism</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Greg McKeown</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780804137386" onclick="toggleWishlist('9780804137386','Essentialism','Greg McKeown',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Essentialism','Greg McKeown',15.99,'9780804137386')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="self-help" data-title="deep work" data-author="cal newport">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781455586691'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg" alt="Deep Work"/>
+          
+        </div>
+        <p class="book-genre">Self Help</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781455586691'">Deep Work</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Cal Newport</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781455586691" onclick="toggleWishlist('9781455586691','Deep Work','Cal Newport',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Deep Work','Cal Newport',15.99,'9781455586691')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the origin of species" data-author="charles darwin">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780140432053'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780140432053-L.jpg" alt="The Origin of Species"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780140432053'">The Origin of Species</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Charles Darwin</p>
+          <p class="book-price">$11.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780140432053" onclick="toggleWishlist('9780140432053','The Origin of Species','Charles Darwin',11.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Origin of Species','Charles Darwin',11.99,'9780140432053')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="a short history of nearly everything" data-author="bill bryson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780767908184'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780767908184-L.jpg" alt="A Short History of Nearly Everything"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780767908184'">A Short History of Nearly Everything</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Bill Bryson</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780767908184" onclick="toggleWishlist('9780767908184','A Short History of Nearly Everything','Bill Bryson',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('A Short History of Nearly Everything','Bill Bryson',15.99,'9780767908184')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the gene" data-author="siddhartha mukherjee">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781476733500'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781476733500-L.jpg" alt="The Gene"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781476733500'">The Gene</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Siddhartha Mukherjee</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781476733500" onclick="toggleWishlist('9781476733500','The Gene','Siddhartha Mukherjee',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Gene','Siddhartha Mukherjee',16.99,'9781476733500')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="astrophysics for people in a hurry" data-author="neil degrasse tyson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780393609394'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780393609394-L.jpg" alt="Astrophysics for People in a Hurry"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780393609394'">Astrophysics for People in a Hurry</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Neil deGrasse Tyson</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780393609394" onclick="toggleWishlist('9780393609394','Astrophysics for People in a Hurry','Neil deGrasse Tyson',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Astrophysics for People in a Hurry','Neil deGrasse Tyson',14.99,'9780393609394')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the selfish gene" data-author="richard dawkins">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780199291151'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780199291151-L.jpg" alt="The Selfish Gene"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780199291151'">The Selfish Gene</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Richard Dawkins</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780199291151" onclick="toggleWishlist('9780199291151','The Selfish Gene','Richard Dawkins',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Selfish Gene','Richard Dawkins',13.99,'9780199291151')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the elegant universe" data-author="brian greene">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780393338102'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780393338102-L.jpg" alt="The Elegant Universe"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780393338102'">The Elegant Universe</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Brian Greene</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780393338102" onclick="toggleWishlist('9780393338102','The Elegant Universe','Brian Greene',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Elegant Universe','Brian Greene',15.99,'9780393338102')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="silent spring" data-author="rachel carson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780618249060'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780618249060-L.jpg" alt="Silent Spring"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780618249060'">Silent Spring</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Rachel Carson</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780618249060" onclick="toggleWishlist('9780618249060','Silent Spring','Rachel Carson',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Silent Spring','Rachel Carson',13.99,'9780618249060')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the emperor of all maladies" data-author="siddhartha mukherjee">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781439170915'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781439170915-L.jpg" alt="The Emperor of All Maladies"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781439170915'">The Emperor of All Maladies</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Siddhartha Mukherjee</p>
+          <p class="book-price">$16.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781439170915" onclick="toggleWishlist('9781439170915','The Emperor of All Maladies','Siddhartha Mukherjee',16.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Emperor of All Maladies','Siddhartha Mukherjee',16.99,'9781439170915')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="seven brief lessons on physics" data-author="carlo rovelli">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780399184413'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780399184413-L.jpg" alt="Seven Brief Lessons on Physics"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780399184413'">Seven Brief Lessons on Physics</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Carlo Rovelli</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780399184413" onclick="toggleWishlist('9780399184413','Seven Brief Lessons on Physics','Carlo Rovelli',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Seven Brief Lessons on Physics','Carlo Rovelli',12.99,'9780399184413')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="science" data-title="the double helix" data-author="james d. watson">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780743216302'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780743216302-L.jpg" alt="The Double Helix"/>
+          
+        </div>
+        <p class="book-genre">Science</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780743216302'">The Double Helix</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">James D. Watson</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780743216302" onclick="toggleWishlist('9780743216302','The Double Helix','James D. Watson',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Double Helix','James D. Watson',12.99,'9780743216302')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="crime and punishment" data-author="fyodor dostoevsky">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780140449136'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780140449136-L.jpg" alt="Crime and Punishment"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780140449136'">Crime and Punishment</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Fyodor Dostoevsky</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780140449136" onclick="toggleWishlist('9780140449136','Crime and Punishment','Fyodor Dostoevsky',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Crime and Punishment','Fyodor Dostoevsky',12.99,'9780140449136')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="moby dick" data-author="herman melville">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780142437247'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780142437247-L.jpg" alt="Moby Dick"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780142437247'">Moby Dick</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Herman Melville</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780142437247" onclick="toggleWishlist('9780142437247','Moby Dick','Herman Melville',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Moby Dick','Herman Melville',12.99,'9780142437247')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="anna karenina" data-author="leo tolstoy">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780143035008'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780143035008-L.jpg" alt="Anna Karenina"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780143035008'">Anna Karenina</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Leo Tolstoy</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780143035008" onclick="toggleWishlist('9780143035008','Anna Karenina','Leo Tolstoy',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Anna Karenina','Leo Tolstoy',13.99,'9780143035008')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="wuthering heights" data-author="emily bronte">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780141439556'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780141439556-L.jpg" alt="Wuthering Heights"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780141439556'">Wuthering Heights</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Emily Bronte</p>
+          <p class="book-price">$10.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780141439556" onclick="toggleWishlist('9780141439556','Wuthering Heights','Emily Bronte',10.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Wuthering Heights','Emily Bronte',10.99,'9780141439556')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="don quixote" data-author="miguel de cervantes">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780060934347'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780060934347-L.jpg" alt="Don Quixote"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780060934347'">Don Quixote</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Miguel de Cervantes</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780060934347" onclick="toggleWishlist('9780060934347','Don Quixote','Miguel de Cervantes',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Don Quixote','Miguel de Cervantes',13.99,'9780060934347')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="the brothers karamazov" data-author="fyodor dostoevsky">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780374528379'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780374528379-L.jpg" alt="The Brothers Karamazov"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780374528379'">The Brothers Karamazov</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Fyodor Dostoevsky</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780374528379" onclick="toggleWishlist('9780374528379','The Brothers Karamazov','Fyodor Dostoevsky',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Brothers Karamazov','Fyodor Dostoevsky',14.99,'9780374528379')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="middlemarch" data-author="george eliot">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780141439549'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780141439549-L.jpg" alt="Middlemarch"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780141439549'">Middlemarch</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">George Eliot</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780141439549" onclick="toggleWishlist('9780141439549','Middlemarch','George Eliot',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Middlemarch','George Eliot',12.99,'9780141439549')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="one hundred years of solitude" data-author="gabriel garcia marquez">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780060883287'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780060883287-L.jpg" alt="One Hundred Years of Solitude"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780060883287'">One Hundred Years of Solitude</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Gabriel Garcia Marquez</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780060883287" onclick="toggleWishlist('9780060883287','One Hundred Years of Solitude','Gabriel Garcia Marquez',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('One Hundred Years of Solitude','Gabriel Garcia Marquez',13.99,'9780060883287')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="ulysses" data-author="james joyce">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780199535675'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780199535675-L.jpg" alt="Ulysses"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780199535675'">Ulysses</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">James Joyce</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780199535675" onclick="toggleWishlist('9780199535675','Ulysses','James Joyce',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Ulysses','James Joyce',13.99,'9780199535675')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="classic" data-title="war and peace" data-author="leo tolstoy">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780140447934'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780140447934-L.jpg" alt="War and Peace"/>
+          
+        </div>
+        <p class="book-genre">Classic</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780140447934'">War and Peace</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Leo Tolstoy</p>
+          <p class="book-price">$14.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780140447934" onclick="toggleWishlist('9780140447934','War and Peace','Leo Tolstoy',14.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('War and Peace','Leo Tolstoy',14.99,'9780140447934')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="outlander" data-author="diana gabaldon">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780440212560'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780440212560-L.jpg" alt="Outlander"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780440212560'">Outlander</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Diana Gabaldon</p>
+          <p class="book-price">$15.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780440212560" onclick="toggleWishlist('9780440212560','Outlander','Diana Gabaldon',15.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Outlander','Diana Gabaldon',15.99,'9780440212560')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="the notebook" data-author="nicholas sparks">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780446605236'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780446605236-L.jpg" alt="The Notebook"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780446605236'">The Notebook</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Nicholas Sparks</p>
+          <p class="book-price">$12.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780446605236" onclick="toggleWishlist('9780446605236','The Notebook','Nicholas Sparks',12.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Notebook','Nicholas Sparks',12.99,'9780446605236')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="me before you" data-author="jojo moyes">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780143124542'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780143124542-L.jpg" alt="Me Before You"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780143124542'">Me Before You</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Jojo Moyes</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780143124542" onclick="toggleWishlist('9780143124542','Me Before You','Jojo Moyes',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('Me Before You','Jojo Moyes',13.99,'9780143124542')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="it ends with us" data-author="colleen hoover">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9781501110368'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg" alt="It Ends with Us"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9781501110368'">It Ends with Us</h3>
+        <div class="book-rating">★★★★★</div>
+        <div class="book-meta">
+          <p class="book-author">Colleen Hoover</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9781501110368" onclick="toggleWishlist('9781501110368','It Ends with Us','Colleen Hoover',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('It Ends with Us','Colleen Hoover',13.99,'9781501110368')">Add to Cart</button></div>
+      </div>
+      <div class="book-card" data-genre="romance" data-title="the kiss quotient" data-author="helen hoang">
+        <div class="book-cover loading" onclick="window.location.href='book.html?isbn=9780451490803'">
+          <img onload='this.parentElement.classList.remove("loading")'  loading="lazy" src="https://covers.openlibrary.org/b/isbn/9780451490803-L.jpg" alt="The Kiss Quotient"/>
+          
+        </div>
+        <p class="book-genre">Romance</p>
+        <h3 class="book-title" onclick="window.location.href='book.html?isbn=9780451490803'">The Kiss Quotient</h3>
+        <div class="book-rating">★★★★☆</div>
+        <div class="book-meta">
+          <p class="book-author">Helen Hoang</p>
+          <p class="book-price">$13.99</p>
+        </div>
+        <button class="wish-btn" data-isbn="9780451490803" onclick="toggleWishlist('9780451490803','The Kiss Quotient','Helen Hoang',13.99)">♡</button>
+      
+        <div class="book-overlay"><button class="buy-btn" onclick="event.stopPropagation();addToCart('The Kiss Quotient','Helen Hoang',13.99,'9780451490803')">Add to Cart</button></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">The <span>Reading</span> Vault</div>
+    <p class="footer-copy">&copy; 2026 The Reading Vault. All rights reserved.</p>
+    <ul class="footer-links">
+      <li><a href="shop.html">Shop</a></li><li><a href="ebook.html">Ebook</a></li><li><a href="contact.html">Contact</a></li>
+    </ul>
+  </footer>
+  <script>
+    let activeGenre='all',activeSearch='';
+    // Init wishlist buttons
+    document.querySelectorAll('.wish-btn').forEach(btn=>{
+      if(isWished(btn.dataset.isbn)) btn.classList.add('wished');
+    });
+    // Pre-fill search from URL
+    const urlParams=new URLSearchParams(window.location.search);
+    if(urlParams.get('search')){
+      activeSearch=urlParams.get('search').toLowerCase();
+      document.getElementById('searchInput').value=urlParams.get('search');
+      applyFilters();
+    }
+    function filterBooks(genre,btn){activeGenre=genre;document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilters();}
+    function applySearch(){activeSearch=document.getElementById('searchInput').value.toLowerCase().trim();applyFilters();}
+    document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')applySearch();});
+    function applyFilters(){
+      const cards=document.querySelectorAll('.book-card');let visible=0;
+      cards.forEach(card=>{
+        const match=(activeGenre==='all'||card.dataset.genre===activeGenre)&&(!activeSearch||card.dataset.title.includes(activeSearch)||card.dataset.author.includes(activeSearch));
+        card.classList.toggle('hidden',!match);if(match)visible++;
+      });
+      document.getElementById('resultsInfo').textContent=(activeGenre==='all'&&!activeSearch)?'Showing all books':'Showing '+visible+' book'+(visible!==1?'s':'');
+    }
+  </script>
+  
+  
+  
+  <script src="app.js"></script>
+</body></html>
